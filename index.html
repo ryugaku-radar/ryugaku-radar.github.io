@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>奖学金雷达 · 日本留学</title><meta name="claude:search" content="日本留学生奖学金查询网站。按是否已入学、学历、学校、来源、国籍、申请方式和状态筛选 138 项奖学金，查看金额、截止时间、条件和官方公告链接，并可收藏。深青色页首列出近期截止，下面是带侧边筛选的清单。也叫日本奖学金数据库、scholarship finder。"><meta property="og:type" content="website"><meta property="og:title" content="奖学金雷达：日本留学奖学金查询"><meta property="og:description" content="免费查 138 项日本留学奖学金和学费减免，49 所大学，从备考到博士，附官方公告。"><meta property="og:url" content="https://ryugaku-radar.github.io/"><meta name="color-scheme" content="light"><meta name="description" content="日本留学生奖学金查询：入学前和在读、学部到博士、各大学与民间财团，附官方要项和截止时间。"><link rel="stylesheet" href="style.css?v=20261222g"><script defer src="data.js?v=20261222g"></script><script defer src="filter.js?v=20261222g"></script><script defer src="app.js?v=20261222g"></script></head>
+<body>
+<header class="top"><div class="wrap">
+<div class="nav"><a class="brand" href="#top" id="brand">奖学金雷达</a><nav><button id="home" aria-pressed="true">全部奖学金</button><button id="saved" aria-pressed="false">我的收藏 <span id="count">0</span></button><button id="help">使用指南</button></nav></div>
+<div class="lead"><h1>日本留学奖学金</h1><p id="sum"></p>
+<form id="search" role="search"><input type="search" id="query" aria-label="查询奖学金" placeholder="学校、财团或奖学金名称" autocomplete="off"><button>搜索</button></form></div>
+<section class="next" aria-label="快截止的奖学金"><h2>快截止的</h2><div id="next"></div></section>
+</div></header>
+<main class="wrap body">
+<details class="side" id="side" open><summary>筛选条件</summary><div id="filters">
+<h3>学历</h3><div class="opts" id="degree" role="group" aria-label="学历"><button data-v="" aria-pressed="true">不限学历</button><button data-v="学部" aria-pressed="false">学部（本科）</button><button data-v="修士" aria-pressed="false">修士（硕士）</button><button data-v="博士" aria-pressed="false">博士</button><button data-v="研究生" aria-pressed="false">研究生</button><button data-v="专门学校" aria-pressed="false">专门学校</button><button data-v="语言学校" aria-pressed="false">语言学校</button></div>
+<label><span>学校</span><select id="school" aria-label="学校"><option value="">不限</option></select></label>
+<label><span>国籍</span><select id="nationality" aria-label="国籍"><option value="">不限</option><option value="cn">中国籍可申请</option><option value="other">中国籍不可申请</option></select></label>
+<label><span>申请方式</span><select id="mode" aria-label="申请方式"><option value="">不限</option><option value="个人申请">个人申请</option><option value="学校推荐">学校推荐</option><option value="大使馆推荐">大使馆推荐</option><option value="自动评选">自动评选</option></select></label>
+<label><span>申请状态</span><select id="status" aria-label="申请状态"><option value="">不限</option><option value="申请中">申请中</option><option value="即将开始">即将开始</option><option value="待确认校内截止">待确认校内截止</option><option value="时间看公告">时间看公告</option><option value="本期已截止">本期已截止</option></select></label>
+<label><span>来源</span><select id="source" aria-label="来源"><option value="">不限</option><option value="univ">大学独自</option><option value="priv">民间财团</option><option value="gov">国家·JASSO</option></select></label>
+<label><span>资助类型</span><select id="kind" aria-label="资助类型"><option value="">不限</option><option value="给付">给付</option><option value="学费减免">学费减免</option><option value="RA·博士支援">RA·博士支援</option></select></label>
+<button id="reset">清除全部条件</button></div></details>
+<section class="main"><div class="stage" id="stage" role="group" aria-label="你现在的阶段"><button data-v="" aria-pressed="true">全部</button><button data-v="入学前" aria-pressed="false">还没入学</button><button data-v="在读" aria-pressed="false">已经在读</button></div>
+<div class="listhead"><h2 id="listname">全部奖学金</h2><span id="total" aria-live="polite"></span><label class="sort"><select id="order" aria-label="排序方式"><option value="default">按截止日期</option><option value="money">按月额</option></select></label></div>
+<p id="note" class="note" hidden></p><div id="cards"></div></section></main>
+<footer class="wrap"><a id="report" target="_blank" rel="noopener noreferrer" hidden>有错，或想加学校？告诉我们</a>资料核对于 2026 年 12 月 22 日。非官方整理，申请资格和截止时间以学校及财团公告为准。</footer>
+<dialog id="info" aria-labelledby="dialogTitle"><button id="close" aria-label="关闭"><i data-i="close"></i></button><section id="content"></section></dialog><div role="status" id="toast"></div>
+</body></html>
