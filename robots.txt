@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ryugaku-radar.github.io/sitemap.xml
