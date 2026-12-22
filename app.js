@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 // 反馈表单和访问统计。留空则页面上不显示、不统计
-const FEEDBACK_URL='', GOATCOUNTER='';
+const FEEDBACK_URL='', GOATCOUNTER='scholarship-radar';
 const paths={
  search:'<circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/>',
  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4 2.5Q12 12 12 14M12 17h.01"/>',
