@@ -1,0 +1,27 @@
+name: 每周检查奖学金官网
+on:
+  schedule:
+    - cron: '17 0 * * 1'   # 每周一 9:17（日本时间）
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check/check.py
+      - name: 有变化时发提醒
+        if: hashFiles('check/report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "奖学金官网有更新 $(TZ=Asia/Tokyo date +%F)" --body-file check/report.md --assignee "${{ github.repository_owner }}"
+      - name: 保存这次的记录
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add check/state.json
+          git commit -m "每周检查 $(TZ=Asia/Tokyo date +%F)" || exit 0
+          git push
