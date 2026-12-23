@@ -96,5 +96,8 @@ $('brand').onclick=e=>{e.preventDefault();switchView(false)};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({pick:{...pick},onlySaved,f:Object.fromEntries(fields.map(k=>[k,$(k).value]))}));
 hot?.ready?.(d=>{if(!d?.f)return;for(const g in pick)setPick(g,d.pick?.[g]||'');onlySaved=!!d.onlySaved;fields.forEach(k=>{if(k in d.f)$(k).value=d.f[k]});render()});
+// 合作表单。留空则不显示
+const COOP_URL='https://docs.google.com/forms/d/e/1FAIpQLSd-WPE1JZW_uXNsHR28htXW446ljxK75o2sViDcQ41chYReiA/viewform';
+if(COOP_URL){$('coop').href=COOP_URL;$('coop').hidden=false}
 if(FEEDBACK_URL)for(const k of ['report','navReport']){$(k).href=FEEDBACK_URL;$(k).hidden=false}
 if(GOATCOUNTER&&location.hostname.endsWith('github.io')){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';document.head.append(s)}
