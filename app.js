@@ -51,6 +51,7 @@ ${amount(r)}
 $('next').innerHTML=records.map(r=>assess(r,'')).filter(r=>r.date&&(r.status===S.open||r.status===S.soon)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6).map(r=>{const [,m,x]=r.date.split('-');return `<button data-open="${r.id}"><b>${+m}月${+x}日</b><span lang="ja">${r.name.replace(/（.*?）/g,'')}</span><small>还有 ${days(r)} 天</small></button>`}).join('');
 $('next').onclick=e=>{const b=e.target.closest('button');if(b)details(b.dataset.open)};
 if(matchMedia('(max-width:860px)').matches)$('side').open=false;
+const askBar=FEEDBACK_URL?'<aside class="ask-bar"><p><b>没找到你的学校，或者哪里写错了？</b><span>不用登录，不留姓名邮箱，一分钟填完。</span></p>'+link('告诉我们',FEEDBACK_URL)+'</aside>':'';
 function render(){
  const f={...pick,...Object.fromEntries(fields.map(k=>[k,$(k).value]))};
  const rows=filterRows(onlySaved?records.filter(r=>saved.has(r.id)):records,f);
@@ -60,7 +61,7 @@ function render(){
  const none=f.school&&!records.some(r=>r.school===f.school),tip=[schoolNotes[f.school],none?f.school+'的校内奖学金还没有收录，下面是全国通用和指定学校的项目。':''].filter(Boolean).join('');
  $('note').hidden=!tip;$('note').textContent=tip;
  const emptyFav=onlySaved&&!saved.size;
- $('cards').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">'+(emptyFav?'还没有收藏。点击奖学金右上角的书签即可保存。':'没有找到符合条件的奖学金。想查某所学校，请用上面的「学校」筛选；也可以减少条件再试。')+'<button id="emptyAction">'+(emptyFav?'浏览奖学金库':'清除全部筛选')+'</button></div>';
+ $('cards').innerHTML=rows.length?rows.map((r,i)=>card(r)+(i===Math.min(5,rows.length)-1?askBar:'')).join(''):'<div class="empty">'+(emptyFav?'还没有收藏。点击奖学金右上角的书签即可保存。':'没有找到符合条件的奖学金。想查某所学校，请用上面的「学校」筛选；也可以减少条件再试。')+'<button id="emptyAction">'+(emptyFav?'浏览奖学金库':'清除全部筛选')+'</button></div>'+(emptyFav?'':askBar);
 }
 function reset(){setPick('stage','');setPick('degree','');fields.forEach(k=>$(k).value=k==='order'?'default':'');render()}
 function switchView(fav){onlySaved=fav;reset();window.scrollTo(0,0)}
@@ -95,5 +96,5 @@ $('brand').onclick=e=>{e.preventDefault();switchView(false)};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({pick:{...pick},onlySaved,f:Object.fromEntries(fields.map(k=>[k,$(k).value]))}));
 hot?.ready?.(d=>{if(!d?.f)return;for(const g in pick)setPick(g,d.pick?.[g]||'');onlySaved=!!d.onlySaved;fields.forEach(k=>{if(k in d.f)$(k).value=d.f[k]});render()});
-if(FEEDBACK_URL){$('report').href=FEEDBACK_URL;$('report').hidden=false}
+if(FEEDBACK_URL)for(const k of ['report','navReport']){$(k).href=FEEDBACK_URL;$(k).hidden=false}
 if(GOATCOUNTER&&location.hostname.endsWith('github.io')){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+GOATCOUNTER+'.goatcounter.com/count';document.head.append(s)}
